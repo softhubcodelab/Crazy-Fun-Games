@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Games – Crazy Fun Games</title>
+<meta name="description" content="Your game history, liked games and saved games on Crazy Fun Games.">
+<meta name="theme-color" content="#120a2e">
+<link rel="canonical" href="https://crazyfungames.vercel.app/my-games/">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Crazy Fun Games">
+<meta property="og:url" content="https://crazyfungames.vercel.app/my-games/">
+<meta property="og:title" content="My Games – Crazy Fun Games">
+<meta property="og:description" content="Your history, liked and saved games.">
+<meta property="og:image" content="https://crazyfungames.vercel.app/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://crazyfungames.vercel.app/og-image.jpg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../" data-dir><img src="../favicon.svg" alt="Crazy Fun Games logo"><span>Crazy Fun <b>Games</b></span></a>
+  <nav class="nav">
+    <a class="chip" href="../" data-dir>🏠 Home</a>
+    <button class="chip go" id="install" data-install type="button">📲 Install</button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="ptitle"><h1>My Games</h1></div>
+  <div class="tabs" id="tabs">
+    <button data-t="history">History</button>
+    <button data-t="liked">Liked</button>
+    <button data-t="saved">Saved</button>
+  </div>
+  <div class="row"><span id="count"></span><button class="clear" id="clear" type="button" hidden>Clear history</button></div>
+  <div id="games" class="games"></div>
+  <p id="empty" class="empty" hidden></p>
+</main>
+<footer>© Crazy Fun Games • Made for fun</footer>
+
+<script src="../games.js"></script>
+<script src="../shared.js"></script>
+<script>
+const MSG={history:'🎮 No games played yet. Go play one!',liked:'👍 No liked games yet.',saved:'🔖 No saved games yet.'};
+const box=document.getElementById('games'),empty=document.getElementById('empty'),count=document.getElementById('count'),clear=document.getElementById('clear');
+const byId=f=>GAMES.find(g=>g.folder===f);
+let tab=['history','liked','saved'].includes(location.hash.slice(1))?location.hash.slice(1):'history';
+function ago(t){
+  const m=Math.floor((Date.now()-t)/60000);
+  if(m<1)return 'Just now';if(m<60)return m+' min ago';
+  const h=Math.floor(m/60);if(h<24)return h+(h===1?' hour ago':' hours ago');
+  const d=Math.floor(h/24);return d+(d===1?' day ago':' days ago');
+}
+function render(){
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+  let items=[];
+  if(tab==='history')items=CFG.rd(CFG.K.h,[]).map(x=>({g:byId(x.f),t:x.t}));
+  else items=CFG.rd(tab==='liked'?CFG.K.l:CFG.K.s,[]).map(f=>({g:byId(f)}));
+  items=items.filter(x=>x.g);
+  box.replaceChildren(...items.map(x=>{
+    const c=CFG.makeCard(x.g,render);
+    if(x.t){const w=document.createElement('div');w.className='when';w.textContent='Played '+ago(x.t);c.insertBefore(w,c.querySelector('.acts'))}
+    return c;
+  }));
+  empty.textContent=MSG[tab];empty.hidden=items.length>0;
+  count.textContent=items.length+(items.length===1?' game':' games');
+  clear.hidden=!(tab==='history'&&items.length);
+}
+document.getElementById('tabs').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  tab=b.dataset.t;try{history.replaceState(null,'','#'+tab)}catch(x){}render();
+});
+clear.onclick=()=>{if(confirm('Clear your play history?')){try{localStorage.removeItem(CFG.K.h)}catch(e){}render()}};
+CFG.bindInstall(document.getElementById('install'));
+render();
+</script>
+</body>
+</html>

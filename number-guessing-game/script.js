@@ -1,3 +1,6 @@
+const HOME=location.protocol==='file:'?'../index.html':'../';
+try{const h=JSON.parse(localStorage.getItem('cfg_history')||'[]').filter(x=>x.f!=='number-guessing-game');h.unshift({f:'number-guessing-game',t:Date.now()});localStorage.setItem('cfg_history',JSON.stringify(h.slice(0,50)))}catch(e){}
+if(location.protocol!=='file:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js').catch(()=>{});
 const $=document.getElementById('app'),root=document.documentElement;
 const COLORS=[{n:'Coral',c:'#e8553d'},{n:'Ocean',c:'#2f7bf5'},{n:'Emerald',c:'#14a06f'},{n:'Violet',c:'#8a5cf6'}];
 const SHOP=[
@@ -22,10 +25,10 @@ function back(){
   }
   if(screen==='setup'&&G.si===1){G.si=0;G.tmp={...G.p[0]};return draw()}
   if(H.length){screen=H.pop();return draw()}
-  location.href='../index.html';
+  location.href=HOME;
 }
 function hdr(){
-  return `<div class="hdr"><button class="btn ghost" id="bk">← Back</button><span class="sp"></span><span class="coin">💰 ${D.coins}</span><button class="btn ghost" id="mu">${D.mute?'🔇':'🔊'}</button><a class="btn ghost" href="../index.html">🏠 Home</a></div>`;
+  return `<div class="hdr"><button class="btn ghost" id="bk">← Back</button><span class="sp"></span><span class="coin">💰 ${D.coins}</span><button class="btn ghost" id="mu">${D.mute?'🔇':'🔊'}</button><a class="btn ghost" href="${HOME}">🏠 Home</a></div>`;
 }
 function bindHdr(){
   document.getElementById('bk').onclick=back;

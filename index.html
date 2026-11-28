@@ -1,27 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-root="./">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Crazy Fun Games – Free Online Games</title>
 <meta name="description" content="Crazy Fun Games: free fun games you can play right in your browser.">
 <meta name="theme-color" content="#120a2e">
+<link rel="canonical" href="https://crazyfungames.vercel.app/">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<!-- NOTE: for social link previews, replace og-image.png with full URL e.g. https://yourdomain.com/og-image.png -->
+<link rel="manifest" href="manifest.webmanifest">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Crazy Fun Games">
-<meta property="og:description" content="Free fun games to play in your browser.">
-<meta property="og:image" content="og-image.png">
+<meta property="og:site_name" content="Crazy Fun Games">
+<meta property="og:url" content="https://crazyfungames.vercel.app/">
+<meta property="og:title" content="Crazy Fun Games – Free Online Games">
+<meta property="og:description" content="Free fun games to play in your browser. No download, no sign-up.">
+<meta property="og:image" content="https://crazyfungames.vercel.app/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="og-image.png">
+<meta name="twitter:title" content="Crazy Fun Games – Free Online Games">
+<meta name="twitter:image" content="https://crazyfungames.vercel.app/og-image.jpg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="index.html"><img src="favicon.svg" alt="Crazy Fun Games logo"><span>Crazy Fun <b>Games</b></span></a>
-  <span class="chip" id="count">🎮 0 games</span>
+  <a class="brand" href="./" data-dir><img src="favicon.svg" alt="Crazy Fun Games logo"><span>Crazy Fun <b>Games</b></span></a>
+  <nav class="nav">
+    <a class="chip" href="my-games/" data-dir>📚 My Games</a>
+    <button class="chip go" id="install" data-install type="button">📲 Install</button>
+  </nav>
 </header>
 
 <section class="hero">
@@ -44,28 +54,20 @@
 <footer>© Crazy Fun Games • Made for fun</footer>
 
 <script src="games.js"></script>
+<script src="shared.js"></script>
 <script>
 const box=document.getElementById('games'),q=document.getElementById('q'),clr=document.getElementById('clr'),
       empty=document.getElementById('empty'),shown=document.getElementById('shown');
-document.getElementById('count').textContent='🎮 '+GAMES.length+(GAMES.length===1?' game':' games');
-function card(g){
-  const a=document.createElement('a');
-  a.className='card';a.href=g.folder+'/index.html';a.style.setProperty('--c',g.color||'#8a3dff');
-  const i=document.createElement('img');i.src=g.folder+'/favicon.svg';i.alt='';
-  const h=document.createElement('h3');h.textContent=g.name;
-  const p=document.createElement('p');p.textContent=g.desc;
-  const b=document.createElement('span');b.textContent='▶ Play now';
-  a.append(i,h,p,b);return a;
-}
 function render(){
   const t=q.value.trim().toLowerCase();
   const list=GAMES.filter(g=>(g.name+' '+g.desc).toLowerCase().includes(t));
-  box.replaceChildren(...list.map(card));
+  box.replaceChildren(...list.map(g=>CFG.makeCard(g)));
   empty.hidden=list.length>0;clr.hidden=!t;
   shown.textContent=t?list.length+' found':'';
 }
 q.addEventListener('input',render);
 clr.addEventListener('click',()=>{q.value='';render();q.focus()});
+CFG.bindInstall(document.getElementById('install'));
 render();
 </script>
 </body>
