@@ -120,12 +120,12 @@ function cover(){
 function fbText(f){
   const P=G.p[f.g],O=G.p[1-f.g],s=P.bot?P.name:'You',be=P.bot?'is':'are';
   if(f.level===0)return `${s} guessed the wrong number.`;
-  if(f.level===1)return `${s} ${be} close to ${O.name}’s secret number.`;
-  return `${s} ${be} very close to ${O.name}’s secret number.`;
+  if(f.level===1)return `${s} ${be} close to the secret number of ${O.name}.`;
+  return `${s} ${be} very close to the secret number of ${O.name}.`;
 }
 function play(){
   const g=G.turn,P=G.p[g],O=G.p[1-g],fb=G.fb;theme(P.color);
-  const msg=fb?fbText(fb):(P.bot?`${P.name} is thinking…`:`Guess ${O.name}’s secret number`);
+  const msg=fb?fbText(fb):(P.bot?`${P.name} is thinking…`:`Guess the secret number of ${O.name}`);
   const live=!P.bot&&!G.busy;
   let btn='';
   if(!P.bot){
@@ -163,7 +163,7 @@ function botTurn(){
 function win(){
   const P=G.p[G.winner],O=G.p[1-G.winner];theme(P.color);
   $.innerHTML=hdr()+`<div class="card"><div class="big dance">${P.face}</div><h2>${esc(P.name)} wins! 🎉</h2>
-  <div class="sub">${esc(P.name)} found ${esc(O.name)}’s secret number: <b>${G.secret[1-G.winner]}</b></div>
+  <div class="sub">${esc(P.name)} found the secret number of ${esc(O.name)}: <b>${G.secret[1-G.winner]}</b></div>
   ${G.reward?`<p class="note">+${G.reward} coins 💰</p>`:''}
   <button class="btn" id="pa">Play again</button><button class="btn" id="mn" style="background:#6b7280">Menu</button></div>`;
   say(P.name+' wins!');
