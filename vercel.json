@@ -1,1 +1,1 @@
-{"cleanUrls":true,"trailingSlash":true}
+{"cleanUrls":true,"trailingSlash":true,"redirects":[{"source":"/ludo","destination":"/ludo-star/","permanent":true},{"source":"/ludo/","destination":"/ludo-star/","permanent":true}]}

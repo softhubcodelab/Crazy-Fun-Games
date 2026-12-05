@@ -2,6 +2,9 @@
 const ROOT=document.documentElement.dataset.root||'./';
 const FILE=location.protocol==='file:';
 const dir=p=>FILE?p+'index.html':p;
+// old name 'ludo' -> 'ludo-star'
+try{['cfg_liked','cfg_disliked','cfg_saved'].forEach(k=>{const a=JSON.parse(localStorage.getItem(k)||'null');if(a&&a.includes('ludo')){localStorage.setItem(k,JSON.stringify(a.map(x=>x==='ludo'?'ludo-star':x)))}});
+const h=JSON.parse(localStorage.getItem('cfg_history')||'null');if(h&&h.some(x=>x.f==='ludo'))localStorage.setItem('cfg_history',JSON.stringify(h.map(x=>x.f==='ludo'?{...x,f:'ludo-star'}:x)))}catch(e){}
 const K={h:'cfg_history',l:'cfg_liked',d:'cfg_disliked',s:'cfg_saved'};
 const rd=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
